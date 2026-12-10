@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src * data: blob:; font-src * data:; script-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <title>上班族體重控制與居家靜音訓練計畫-v2 - Markdown Export</title>
+  <style>
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      /* RTL fallback faces are system-local only; keep in sync with
+         RTL_FONT_FALLBACK in src/utils/fonts.ts (exporter CSS is
+         hand-assembled and mirrors runtime values as literals). */
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Geeza Pro', 'Arial Hebrew', 'Noto Naskh Arabic', 'Noto Sans Hebrew', Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #1f2328;
+      background: #ffffff;
+    }
+
+    .markdown-body {
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      margin: 24px 0 16px;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    h1 { font-size: 2em; }
+    h2 { font-size: 1.5em; border-bottom: 1px solid #d8dee4; padding-bottom: 0.3em; }
+    h3 { font-size: 1.25em; }
+    h4 { font-size: 1em; }
+    h5 { font-size: 0.875em; }
+    h6 { font-size: 0.85em; color: #59636e; }
+
+    p { margin: 0 0 16px; }
+
+    a { color: #4a66e4; text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+
+    strong { font-weight: 600; }
+    em { font-style: italic; }
+
+    /* <mark> (==text==) and <ins> (++text++) — mirror src/styles/content/markdown-extended.css.
+       Palette tokens are resolved per-theme via resolveCSSVariables() + css-themes.ts.
+       The :not() exclusions prevent this default from overriding annotation highlight
+       colors — live DOM uses .markview-annotation-highlight (stripped during export),
+       and the export path wraps annotations in .markview-export-highlight. */
+    mark:not(.markview-annotation-highlight):not(.markview-export-highlight) {
+      background-color: rgba(234, 179, 8, 0.28);
+      color: #713f12;
+      padding: 2px 4px;
+      border-radius: 2px;
+    }
+
+    ins {
+      text-decoration: none;
+      background-color: rgba(16, 185, 129, 0.24);
+      color: #064e3b;
+      padding: 2px 4px;
+      border-radius: 2px;
+    }
+
+    code {
+      padding: 0.2em 0.4em;
+      margin: 0;
+      font-size: 85%;
+      background-color: #f6f8fa;
+      border-radius: 4px;
+      font-family: 'SF Mono', 'Monaco', 'Menlo', 'Consolas', 'Liberation Mono', 'Courier New', monospace;
+      color: #4f66d2;
+    }
+
+    pre {
+      padding: 16px;
+      overflow: auto;
+      font-family: 'SF Mono', 'Monaco', 'Menlo', 'Consolas', 'Liberation Mono', 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 1.45;
+      background-color: #f6f8fa;
+      border-radius: 6px;
+      margin: 0 0 16px;
+    }
+
+    pre code {
+      display: inline;
+      padding: 0;
+      margin: 0;
+      overflow: visible;
+      font-size: 1em;
+      line-height: inherit;
+      background-color: transparent;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      margin: 16px 0;
+    }
+
+    /* Sync-drift pair: src/styles/content/markdown-base.css blockquote.
+       Logical property — the bar must follow the block's dir attribute. */
+    blockquote {
+      padding: 0 1em;
+      color: #59636e;
+      border-inline-start: 0.25em solid #d8dee4;
+      margin: 0 0 16px;
+    }
+
+    /* Sync-drift pair: src/styles/content/markdown-base.css ul/ol.
+       Logical property — marker side follows the list's dir attribute. */
+    ul, ol {
+      padding-inline-start: 2em;
+      margin: 0 0 16px;
+    }
+
+    li { margin-bottom: 8px; }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 100%;
+      margin: 0 0 16px;
+      display: block;
+      overflow-x: auto;
+    }
+
+    thead, tbody, tfoot { display: table-row-group; }
+    tr { display: table-row; }
+    th, td { display: table-cell; }
+
+    th, td {
+      padding: 6px 13px;
+      border: 1px solid #d8dee4;
+    }
+
+    th { background-color: #f6f8fa; font-weight: 600; }
+
+    hr {
+      height: 0;
+      margin: 24px 0;
+      padding: 0;
+      border: none;
+      border-top: 1px solid #d8dee4;
+    }
+
+    /* ========== Task Lists ========== */
+    /* Sync-drift pair: src/styles/content/markdown-base.css task-list
+       checkbox. Logical margin — gap sits between checkbox and label text. */
+    input[type="checkbox"] {
+      margin-inline-end: 0.5em;
+      vertical-align: middle;
+    }
+
+    /* Export-only marker pull (no live counterpart — the live rule relies
+       on the list's padding-inline-start). Logical margin so the checkbox
+       pulls into the list padding on the marker side in both directions. */
+    li.task-list-item {
+      list-style-type: none;
+      margin-inline-start: -1.5em;
+    }
+
+    /* ========== Details/Summary ========== */
+    details {
+      margin: 16px 0;
+      padding: 8px 16px;
+      background: #f6f8fa;
+      border-radius: 6px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      padding: 8px 0;
+    }
+
+    details[open] summary {
+      margin-bottom: 8px;
+    }
+
+    /* ========== Footnotes ========== */
+    .footnotes {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid #d8dee4;
+      font-size: 0.9em;
+    }
+
+    /* Logical padding — the footnote shell carries dir from the chained
+       footnote_block_open rule (markdown.ts), so the list indents from the
+       reading-start side. */
+    .footnotes ol {
+      padding-inline-start: 1.5em;
+    }
+
+    .footnote-ref {
+      font-size: 0.75em;
+      vertical-align: super;
+    }
+
+  
+    /* Syntax highlighting CSS omitted - no code blocks */
+    
+    /* ========== Table Styles ========== */
+    table {
+      border-collapse: collapse;
+      border-spacing: 0;
+      width: 100%;
+      margin: 16px 0;
+      overflow: auto;
+      display: block;
+      color: #1f2328;
+    }
+
+    table thead {
+      background: #f6f8fa;
+    }
+
+    /* text-align: start, not left — the renderer remaps explicit cell
+       alignment to start/end (markdown.ts th_open/td_open chain) and this
+       default must agree so RTL header cells align on the reading-start side. */
+    table th {
+      font-weight: 600;
+      padding: 6px 13px;
+      border: 1px solid #d8dee4;
+      text-align: start;
+      color: #1f2328;
+    }
+
+    table td {
+      padding: 6px 13px;
+      border: 1px solid #d8dee4;
+      color: #1f2328;
+    }
+
+    table tr {
+      background: #ffffff;
+      border-top: 1px solid #d8dee4;
+    }
+
+    table tr:nth-child(2n) {
+      background: #f6f8fa;
+    }
+  
+    /* KaTeX CSS omitted - no math equations */
+    
+    @media print {
+      /* Reset body for print */
+      body {
+        margin: 0;
+        padding: 0;
+        background: white !important;
+        color: black !important;
+      }
+
+      /* Container optimization */
+      .markdown-body {
+        max-width: none !important;
+        width: auto !important;
+        margin: 0 !important;
+        padding: 15px !important;
+        background: white !important;
+        color: black !important;
+        box-sizing: border-box !important;
+      }
+
+      /* Page setup */
+      @page {
+        size: A4;
+        margin: 15mm 10mm;
+      }
+
+      /* Table optimization */
+      table {
+        display: table !important;
+        table-layout: auto !important;
+        width: calc(100% - 4px) !important;
+        max-width: 100% !important;
+        page-break-inside: auto;
+        box-sizing: border-box !important;
+      }
+
+      table thead { page-break-after: avoid; }
+      table tr { page-break-inside: avoid; }
+
+      table th, table td {
+        padding: 4px 6px !important;
+        font-size: 10px !important;
+        line-height: 1.3 !important;
+        border: 1px solid #dfe2e5 !important;
+      }
+
+      /* Code block optimization */
+      .markview-code-block-wrapper {
+        page-break-inside: auto;
+        overflow: visible !important;
+        border: 1px solid #e1e4e8 !important;
+        background: #f6f8fa !important;
+        padding: 12px !important;
+        margin: 0.5em 0 !important;
+        width: auto !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+      }
+
+      .markview-code-block-wrapper pre {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        font-size: 10px !important;
+      }
+
+      .markview-code-block-wrapper code,
+      pre code {
+        white-space: pre-wrap !important;
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
+        font-size: 10px !important;
+      }
+
+      /* Standalone pre (not in wrapper) */
+      pre:not(.markview-code-block-wrapper pre) {
+        border: 1px solid #e1e4e8 !important;
+        background: #f6f8fa !important;
+        font-size: 10px !important;
+        padding: 12px !important;
+        page-break-inside: auto;
+        overflow: visible !important;
+      }
+
+      /* Image optimization */
+      img {
+        max-width: 100%;
+        page-break-inside: avoid;
+      }
+
+      /* Remove effects */
+      * {
+        box-shadow: none !important;
+        transition: none !important;
+        animation: none !important;
+      }
+
+      /* Hide UI elements */
+      .markview-copy-button,
+      .markview-external-link-indicator,
+      .markview-language-label {
+        display: none !important;
+      }
+
+      /* Remove link underlines for print */
+      a {
+        text-decoration: none !important;
+      }
+    }
+  
+    
+    /* On-screen rendering for the exported TOC block. Subdued so the TOC
+       feels like document front matter, not a primary navigation widget. */
+    #markview-container .markview-print-toc {
+      margin: 0 0 2em 0;
+      padding: 1em 1.25em;
+      border: 1px solid #d8dee4;
+      border-radius: 6px;
+      background: #f6f8fa;
+      color: #1f2328;
+    }
+    #markview-container .markview-print-toc-title {
+      margin: 0 0 0.75em 0;
+      padding: 0 0 0.5em 0;
+      font-size: 1.25em;
+      font-weight: 700;
+      border-bottom: 1px solid #d8dee4;
+    }
+    #markview-container .markview-print-toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      columns: 1;
+    }
+    #markview-container .markview-print-toc-list li {
+      margin: 0 0 0.2em 0;
+      padding: 0;
+      list-style: none;
+    }
+    /* Level-based indentation ladder. Sync-drift pair with
+       src/styles/content/print.css .markview-print-toc-list — logical
+       padding on both sides now, so RTL headings indent from the right. */
+    #markview-container .markview-print-toc-list li[data-level='1'] {
+      padding-inline-start: 0;
+      font-weight: 600;
+      margin-top: 0.5em;
+    }
+    #markview-container .markview-print-toc-list li[data-level='2'] { padding-inline-start: 1.5em; }
+    #markview-container .markview-print-toc-list li[data-level='3'] { padding-inline-start: 3em; }
+    #markview-container .markview-print-toc-list li[data-level='4'] { padding-inline-start: 4.5em; }
+    #markview-container .markview-print-toc-list li[data-level='5'] { padding-inline-start: 6em; }
+    #markview-container .markview-print-toc-list li[data-level='6'] { padding-inline-start: 7.5em; }
+    #markview-container .markview-print-toc-list a {
+      color: #1f2328 !important;
+      text-decoration: none !important;
+    }
+    #markview-container .markview-print-toc-list a:hover {
+      text-decoration: underline !important;
+      text-decoration-thickness: 1px !important;
+    }
+
+    @media print {
+      /* Print rendering mirrors src/styles/content/print.css (.markview-print-toc*).
+         Keep in sync. */
+      #markview-container .markview-print-toc {
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        background: white !important;
+        page-break-after: always;
+        break-after: page;
+        color: black !important;
+        font-size: 11pt !important;
+        line-height: 1.5 !important;
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+      }
+      #markview-container .markview-print-toc-title {
+        margin: 0 0 12pt 0 !important;
+        padding: 0 0 6pt 0 !important;
+        font-size: 18pt !important;
+        font-weight: 700 !important;
+        color: black !important;
+        border-bottom: 1px solid #e1e4e8 !important;
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+      #markview-container .markview-print-toc-list {
+        list-style: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        columns: 1 !important;
+      }
+      #markview-container .markview-print-toc-list li {
+        margin: 0 0 2pt 0 !important;
+        padding: 0 !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        list-style: none !important;
+      }
+      /* Same logical ladder as the on-screen block above (sync-drift pair
+         with print.css). */
+      #markview-container .markview-print-toc-list li[data-level='1'] {
+        padding-inline-start: 0 !important;
+        font-weight: 600 !important;
+        margin-top: 6pt !important;
+      }
+      #markview-container .markview-print-toc-list li[data-level='2'] { padding-inline-start: 1.5em !important; }
+      #markview-container .markview-print-toc-list li[data-level='3'] { padding-inline-start: 3em !important; }
+      #markview-container .markview-print-toc-list li[data-level='4'] { padding-inline-start: 4.5em !important; }
+      #markview-container .markview-print-toc-list li[data-level='5'] { padding-inline-start: 6em !important; }
+      #markview-container .markview-print-toc-list li[data-level='6'] { padding-inline-start: 7.5em !important; }
+      #markview-container .markview-print-toc-list a {
+        color: black !important;
+        text-decoration: none !important;
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+      }
+    }
+  
+    /* Code block styles omitted - no code blocks */
+    
+    /* GitHub Alerts CSS omitted - no alerts */
+    /* Custom Containers CSS omitted - no custom containers */
+    /* Definition Lists CSS omitted - no definition lists */
+    /* Mintlify CSS omitted - no Mintlify components */
+    /* Front Matter Card CSS omitted - no front matter */
+    
+  </style>
+</head>
+<body class="markdown-export" data-theme="light">
+  <div id="markview-container" class="markdown-body code-block-scroll" style="max-width:1336px">
+    <h1 dir="auto" id="上班族高效率體重控制與居家靜音訓練計畫-v2-完整版">上班族高效率體重控制與居家靜音訓練計畫 (V2 完整版)</h1>
+<p dir="auto">本計畫專為<strong>時間碎片化、午休 1 小時、通勤騎乘 U-Bike、下班需處理家事與育兒，且具輕微乳糖不耐</strong>的上班族設計。結合「外食熱量控制」、「低鈉原型食物採買」、「無乳糖飲品搭配」、「通勤間歇有氧」與「12 分鐘完全靜音高張力肌力訓練」，精準雕塑<strong>小腹／腰圍、大腿與背部線條</strong>。</p>
+<hr>
+<h2 dir="auto" id="一-飲食核心原則無痛建立熱量赤字">一、 飲食核心原則：無痛建立熱量赤字</h2>
+<p dir="auto">控制體重的核心在於建立溫和的**「熱量赤字」**（每日減少約 300～500 大卡，目標每週減重 0.5 公斤）。無需極端節食，掌握進食順序與比例即可達標：</p>
+<ul dir="ltr">
+<li dir="auto"><strong>進食順序口訣：</strong> 依照 <strong>「水／清湯 → 蔬菜 → 蛋白質（豆、魚、蛋、肉） → 全穀雜糧（飯、麵、地瓜）」</strong> 的順序進食，延緩血糖波動並延長飽足感。</li>
+<li dir="auto"><strong>晚餐「211 餐盤」：</strong> 晚上活動量低，以**大量蔬菜（2份）＋ 優質蛋白質（1份）＋ 少量未精製澱粉（1份，約 2～3 口地瓜或糙米）**為主。</li>
+<li dir="auto"><strong>午休 1 小時利用：</strong> 吃完飯後花 10～15 分鐘在公司附近散步或爬樓梯，能有效抑制餐後血糖飆升、減少脂肪囤積，也能改善下午昏沉。</li>
+</ul>
+<hr>
+<h2 dir="auto" id="二-公司周邊外食店家點餐攻略">二、 公司周邊外食店家點餐攻略</h2>
+<p dir="auto">針對常見的周邊餐飲選項，依推薦程度排序如下：</p>
+<h3 dir="auto" id="1-首選推薦便利商店--全聯熱量透明蛋白質足">1. 首選推薦：便利商店 ＆ 全聯（熱量透明、蛋白質足）</h3>
+<ul dir="ltr">
+<li dir="auto"><strong>搭配公式：</strong> <strong>1 主食 ＋ 1 蛋白質 ＋ 1 蔬菜</strong>（總熱量約 500～600 大卡）。</li>
+<li dir="auto"><strong>低鈉／低添加物安全清單：</strong>
+<ul dir="ltr">
+<li dir="auto"><strong>主食：</strong> 烤地瓜／蒸地瓜、香蕉、原味御飯糰（海苔＋白飯＋簡單內餡）。<em>避開微波燴飯、義大利麵與微波炸物。</em></li>
+<li dir="auto"><strong>蛋白質：</strong> 水煮蛋／茶葉蛋、無糖豆漿／無糖黑豆漿、原味毛豆、盒裝嫩豆腐（全聯）、原味／海鹽舒肥雞胸肉。</li>
+<li dir="auto"><strong>蔬菜：</strong> 生菜沙拉盒（和風醬只加一半，避開千島／凱撒醬）、全聯洗選免切青菜。</li>
+</ul>
+</li>
+<li dir="auto"><strong>三秒看懂標示技巧：</strong> 優先選<strong>成分表越短</strong>的食品（如只有水、黑豆），單餐總鈉含量盡量控制在 <strong>600～800 毫克以下</strong>（成人每日鈉上限為 2,400 毫克）。</li>
+</ul>
+<h3 dir="auto" id="2-次選推薦傳統便當店--素食自助餐">2. 次選推薦：傳統便當店 ＆ 素食自助餐</h3>
+<ul dir="ltr">
+<li dir="auto"><strong>傳統便當改造：</strong>
+<ul dir="ltr">
+<li dir="auto"><strong>主菜：</strong> 選<strong>滷雞腿（去皮）、烤鯖魚、白切肉、蔥油雞或清蒸魚</strong>；避開炸物、三杯、糖醋。</li>
+<li dir="auto"><strong>飯量與防油：</strong> 點餐直接說**「飯一半、不要淋滷汁」**（一匙滷汁約多 100 大卡與高鈉）。</li>
+<li dir="auto"><strong>配菜：</strong> 挑深綠色葉菜、海帶、豆干、蒸蛋；避開炒冬粉、玉米、馬鈴薯、吸油茄子與加工品（香腸、甜不辣），太油可備溫開水稍微<strong>過水</strong>。</li>
+</ul>
+</li>
+<li dir="auto"><strong>素食自助餐（有紫米飯）：</strong>
+<ul dir="ltr">
+<li dir="auto"><strong>主食：</strong> 選<strong>紫米飯（半碗至八分滿）</strong>，低 GI 且富含花青素與膳食纖維。</li>
+<li dir="auto"><strong>補蛋白關鍵：</strong> 務必夾取<strong>滷豆腐、非油炸豆包、毛豆、蒸蛋／荷包蛋、素雞</strong>；避開油炸豆皮、麵筋與高油素肉排。</li>
+<li dir="auto"><strong>夾菜技巧：</strong> 夾 2～3 樣深綠色葉菜或菇類，<strong>盡量夾菜盤上層</strong>，避開浸泡在底部油湯裡的菜葉。</li>
+</ul>
+</li>
+</ul>
+<h3 dir="auto" id="3-偶爾解饞四海遊龍">3. 偶爾解饞：四海遊龍</h3>
+<ul dir="ltr">
+<li dir="auto"><strong>水餃優於鍋貼：</strong> 鍋貼底部煎過吸油量高，改點<strong>水餃（8～12 顆）</strong>，選高麗菜或韭菜口味（避開玉米、鮮蝦）。</li>
+<li dir="auto"><strong>配菜與湯品：</strong> 加點<strong>燙青菜（請店家不淋肉燥）</strong>，搭配<strong>青菜豆腐湯</strong>或<strong>無糖豆漿</strong>。<strong>絕對避開酸辣湯</strong>（勾芡＋高油脂，一碗約 250～300 大卡）。沾醬用少許醬油加白醋即可。</li>
+</ul>
+<h3 dir="auto" id="4-減脂期建議避開一週最多-1-次">4. 減脂期建議避開（一週最多 1 次）</h3>
+<ul dir="ltr">
+<li dir="auto"><strong>熱炒店（炒飯／炒麵）：</strong> 油脂極高且缺乏蛋白質，一盤動輒 800～1,000 大卡。若非吃不可，改點「清炒青菜＋蔥爆肉絲／蛤蜊絲瓜」配半碗白飯。</li>
+<li dir="auto"><strong>肉羹飯／麵：</strong> 肉羹含肥肉與魚漿，加上大量太白粉勾芡，屬高升糖炸彈。若想解饞，建議只點**肉羹清湯（不加飯麵）**並撈掉一半湯汁，再額外去超商補茶葉蛋與沙拉。</li>
+</ul>
+<hr>
+<h2 dir="auto" id="三-無乳糖飲品搭配指南超商全聯手搖飲">三、 無乳糖飲品搭配指南（超商／全聯／手搖飲）</h2>
+<p dir="auto">針對<strong>輕微乳糖不耐</strong>且需控制熱量的飲品選擇：</p>
+<table dir="ltr" data-fit="true">
+<thead>
+<tr>
+<th style="text-align:start" dir="auto">飲品類別</th>
+<th style="text-align:start" dir="auto">推薦品項</th>
+<th style="text-align:start" dir="auto">最佳飲用時機與營養亮點</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:start" dir="auto"><strong>植物性高蛋白</strong></td>
+<td style="text-align:start" dir="auto"><strong>無糖豆漿 ／ 無糖黑豆漿</strong></td>
+<td style="text-align:start" dir="auto"><strong>隨餐（搭配素食/水餃）、早餐或運動後。</strong> 400ml 約 140～160 大卡、含 13～15g 蛋白質。<strong>黑豆漿</strong>額外富含花青素與鉀離子，有助排出外食高鈉、改善水腫。<em>(注意「特濃款」熱量約 200～240 大卡需計入當餐額度)</em></td>
+</tr>
+<tr>
+<td style="text-align:start" dir="auto"><strong>零熱量代謝首選</strong></td>
+<td style="text-align:start" dir="auto"><strong>無糖綠茶 ／ 烏龍茶</strong></td>
+<td style="text-align:start" dir="auto"><strong>白天餐後。</strong> 含兒茶素有助脂肪氧化、去油解膩並穩定血糖。</td>
+</tr>
+<tr>
+<td style="text-align:start" dir="auto"><strong>無咖啡因舒壓</strong></td>
+<td style="text-align:start" dir="auto"><strong>無糖南非國寶茶 ／ 麥茶</strong></td>
+<td style="text-align:start" dir="auto"><strong>下午 3 點後至睡前。</strong> 完全無咖啡因不影響睡眠（睡眠不足會阻礙減脂）。</td>
+</tr>
+<tr>
+<td style="text-align:start" dir="auto"><strong>物理性飽足解饞</strong></td>
+<td style="text-align:start" dir="auto"><strong>無糖氣泡水（可加檸檬片）</strong></td>
+<td style="text-align:start" dir="auto"><strong>下午嘴饞或晚上哄睡小孩後。</strong> 氣泡感能增加胃部飽足感，完美替代手搖飲與宵夜。</td>
+</tr>
+<tr>
+<td style="text-align:start" dir="auto"><strong>運動前燃脂提神</strong></td>
+<td style="text-align:start" dir="auto"><strong>美式黑咖啡 ／ 豆漿拿鐵</strong></td>
+<td style="text-align:start" dir="auto"><strong>下午騎 U-Bike 前 30 分鐘（建議 16:00 前喝完）。</strong> 咖啡因可提高運動燃脂率；想喝拿鐵可選超商「豆漿拿鐵」（無乳糖且有蛋白質）。</td>
+</tr>
+<tr>
+<td style="text-align:start" dir="auto"><strong>其他植物奶</strong></td>
+<td style="text-align:start" dir="auto"><strong>無糖杏仁奶 ／ 無糖燕麥奶</strong></td>
+<td style="text-align:start" dir="auto"><strong>全聯或大型超商冷藏櫃。</strong> 杏仁奶熱量極低（約 30～50 大卡）；<strong>燕麥奶屬液態澱粉</strong>，喝燕麥奶或燕麥拿鐵時，當餐飯量或地瓜需減半。</td>
+</tr>
+<tr>
+<td style="text-align:start" dir="auto"><strong>低乳糖折衷選項</strong></td>
+<td style="text-align:start" dir="auto"><strong>無糖希臘式優格 ／ 零乳糖鮮乳</strong></td>
+<td style="text-align:start" dir="auto">若僅對純鮮奶不適，發酵優格已分解大部分乳糖，或可選全聯販售之「Lactose-Free 零乳糖鮮乳」補充鈣質。</td>
+</tr>
+</tbody>
+</table>
+<ul dir="ltr">
+<li dir="auto"><strong>飲品避雷：</strong> 避開市售<strong>果醋飲、蜂蜜水、含糖燕麥穀物飲</strong>（隱藏大量精製糖）。</li>
+</ul>
+<hr>
+<h2 dir="auto" id="四-通勤與日常活動量提升neat">四、 通勤與日常活動量提升（NEAT）</h2>
+<ul dir="ltr">
+<li dir="auto"><strong>早晚 U-Bike 間歇騎乘（單趟 10～15 分鐘）：</strong>
+<ul dir="ltr">
+<li dir="auto">遇到安全、人車較少的直路或微上坡時，<strong>全力快速踩踏 30 秒</strong>（微喘、大腿微酸），接著<strong>正常輕鬆騎 1～2 分鐘</strong>緩和，重複 3～4 趟，提升燃脂效率。</li>
+<li dir="auto"><strong>座墊高度調整：</strong> 踩到底時膝蓋微彎（約 15～20 度），保護膝蓋並完整啟動臀腿發力。</li>
+</ul>
+</li>
+<li dir="auto"><strong>家事與育兒燃脂法：</strong>
+<ul dir="ltr">
+<li dir="auto">撿玩具、晾衣服或搬物品時，以**「深蹲」**取代彎腰；拖地與擦桌子時加大手臂與核心伸展幅度。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 dir="auto" id="五-12-分鐘完全靜音高張力雕塑循環">五、 12 分鐘「完全靜音・高張力雕塑循環」</h2>
+<p dir="auto">針對夜間不吵到家人與鄰居的需求，結合<strong>靜態等長收縮</strong>與<strong>慢速離心控制（下放 3 秒 → 停頓 1～2 秒 → 發力 1 秒）</strong>，零聲響且能深度刺激大腿、背部與小腹。</p>
+<ul dir="ltr">
+<li dir="auto"><strong>建議頻率：</strong> 每週 <strong>3 天</strong>（例如一、三、五晚上）。</li>
+<li dir="auto"><strong>準備器材：</strong> 20kg 單一啞鈴、2.5kg 啞鈴一對、計時器（Timer）。</li>
+<li dir="auto"><strong>計時器設定：</strong> <strong>運動 40 秒 ／ 休息 20 秒</strong>，共 4 個動作為 1 輪，重複 <strong>3 輪</strong>（總計 12 分鐘）。</li>
+</ul>
+<table dir="ltr" data-fit="true">
+<thead>
+<tr>
+<th style="text-align:start" dir="auto">順序</th>
+<th style="text-align:start" dir="auto">動作名稱</th>
+<th style="text-align:start" dir="auto">使用器材</th>
+<th style="text-align:start" dir="auto">目標部位</th>
+<th style="text-align:start" dir="auto">靜音執行重點與發力技巧</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:start" dir="auto"><strong>1</strong></td>
+<td style="text-align:start" dir="auto"><strong>慢速高腳杯深蹲 ＋ 底部停頓</strong></td>
+<td style="text-align:start" dir="auto"><strong>20kg 啞鈴</strong></td>
+<td style="text-align:start" dir="auto">大腿前後側、臀部</td>
+<td style="text-align:start" dir="auto">雙手捧 20kg 啞鈴於胸前，手肘朝下夾緊。<strong>花 3 秒慢慢蹲下 → 在最深處（馬步位置）靜止停頓 2 秒 → 吐氣站起</strong>。背部打直、膝蓋對準腳尖。</td>
+</tr>
+<tr>
+<td style="text-align:start" dir="auto"><strong>2</strong></td>
+<td style="text-align:start" dir="auto"><strong>單臂啞鈴划船（頂峰收縮）</strong></td>
+<td style="text-align:start" dir="auto"><strong>20kg 啞鈴</strong></td>
+<td style="text-align:start" dir="auto">背部肌群（闊背肌、菱形肌）</td>
+<td style="text-align:start" dir="auto">一手扶沙發或膝蓋保持背部平坦，另一手提 20kg 啞鈴往腰際拉起（手肘貼近身體），<strong>最高點夾緊背肌停頓 1～2 秒</strong>再慢放 3 秒。<strong>第 1 輪左手、第 2 輪右手、第 3 輪左右各 20 秒。</strong></td>
+</tr>
+<tr>
+<td style="text-align:start" dir="auto"><strong>3</strong></td>
+<td style="text-align:start" dir="auto"><strong>啞鈴俯身飛鳥 或 俯臥超人式</strong></td>
+<td style="text-align:start" dir="auto"><strong>2.5kg × 2</strong> 或 <strong>徒手</strong></td>
+<td style="text-align:start" dir="auto">上背、後肩（改善圓肩）</td>
+<td style="text-align:start" dir="auto">站姿屈膝俯身約 45 度（背打直），雙手握 2.5kg 啞鈴向兩側平舉（手肘微彎），感受肩胛骨往中間夾緊；或趴在墊上做俯臥「W字背肌收縮」停頓。</td>
+</tr>
+<tr>
+<td style="text-align:start" dir="auto"><strong>4</strong></td>
+<td style="text-align:start" dir="auto"><strong>負重死蟲式 或 棒式肩點擊</strong></td>
+<td style="text-align:start" dir="auto"><strong>2.5kg × 2</strong> 或 <strong>徒手</strong></td>
+<td style="text-align:start" dir="auto">小腹、深層腹橫肌（縮腰圍）</td>
+<td style="text-align:start" dir="auto"><strong>【選項 A】死蟲式：</strong> 仰躺屈膝抬腿，雙手舉高持 2.5kg，<strong>下背全程緊貼地面</strong>，對側手腳緩慢延伸不碰地。<br><strong>【選項 B】棒式點肩：</strong> 高棒式姿勢，雙腳略寬於肩，核心收緊不讓骨盆晃動，輪流單手輕觸對側肩膀。</td>
+</tr>
+</tbody>
+</table>
+<h3 dir="auto" id="訓練加分與安全提醒">訓練加分與安全提醒</h3>
+<ol dir="ltr">
+<li dir="auto"><strong>呼吸法縮腰圍：</strong> 在深蹲站起與核心訓練發力吐氣時，刻意將<strong>肚臍往脊椎方向內收</strong>，啟動深層腹橫肌。</li>
+<li dir="auto"><strong>器材收納安全：</strong> 家中有幼童，運動完畢請務必將 20kg 啞鈴放置於低處穩固角落或櫃內，避免孩童誤碰壓傷。</li>
+</ol>
+<hr>
+<p dir="auto"><em>This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.</em></p>
+
+  </div>
+  <script>
+    // Add minimal interactivity
+    
+    // Print functionality
+    document.addEventListener('keydown', function(e) {
+      if (e.ctrlKey && e.key === 'p') {
+        e.preventDefault();
+        window.print();
+      }
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    
+  
+  </script>
+</body>
+</html>
+
+
+<!--
+  ╔═══════════════════════════════════════════════════════════════════════════════════════════════════════╗
+  ║                                  Exported with MarkView v3.2.0                                        ║
+  ╠═══════════════════════════════════════════════════════════════════════════════════════════════════════╣
+  ║                                                                                                       ║
+  ║  MarkView - Modern Markdown Viewer for Chrome & Edge                                                  ║
+  ║                                                                                                       ║
+  ║  🌐 Website:      https://getmarkview.com                                                             ║
+  ║  📦 Chrome Store: https://chromewebstore.google.com/detail/cfopbpknalachedpcddhgbgjoigklien           ║
+  ║  📦 Edge Add-ons: https://microsoftedge.microsoft.com/addons/detail/kpobglkjeapfinbaecjidahlnnohcaed  ║
+  ║  📖 What's New:   https://getmarkview.com/whats-new                                                   ║
+  ║  💬 Support:      https://getmarkview.com/support                                                     ║
+  ║                                                                                                       ║
+  ║  Export Date:     2026-12-10T03:40:32Z                                                                ║
+  ║                                                                                                       ║
+  ║  Features:                                                                                            ║
+  ║  • 180+ Programming Languages with Syntax Highlighting                                                ║
+  ║  • Mermaid Diagrams & Math Equations (KaTeX)                                                          ║
+  ║  • GitHub Alerts & Custom Containers                                                                  ║
+  ║  • Dark & Light Themes                                                                                ║
+  ║  • Export to HTML, PDF (via Print), & Word (DOCX)                                                     ║
+  ║  • Auto-Refresh & Live Preview                                                                        ║
+  ║  • Folder Browser & Bookmark Management                                                               ║
+  ║  • 19 Languages Support                                                                               ║
+  ║                                                                                                       ║
+  ╚═══════════════════════════════════════════════════════════════════════════════════════════════════════╝
+-->
